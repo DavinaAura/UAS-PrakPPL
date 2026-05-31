@@ -1,0 +1,54 @@
+{% extends 'bookings/dashboard/base_dash.html' %}
+
+{% block title %}Venue — Dashboard{% endblock %}
+
+{% block dash_content %}
+<div class="dash-top">
+  <div>
+    <div class="sub">Kelola</div>
+    <h1>Venue</h1>
+  </div>
+  <a href="{% url 'dash_stadium_create' %}" class="btn btn-primary">+ Venue baru</a>
+</div>
+
+<div class="panel reveal d1">
+  <div class="table-wrap">
+    <table class="data">
+      <thead>
+        <tr><th>Nama</th><th>Kota</th><th>Olahraga</th><th>Permukaan</th><th>Tarif/jam</th><th>Booking</th><th>Status</th><th style="text-align:right;">Aksi</th></tr>
+      </thead>
+      <tbody>
+        {% for s in stadiums %}
+          <tr>
+            <td class="name">{{ s.name }}</td>
+            <td>{{ s.city }}</td>
+            <td>{{ s.sport }}</td>
+            <td>{{ s.get_surface_display }}</td>
+            <td class="mono">Rp {{ s.price_per_hour }}</td>
+            <td class="mono">{{ s.booking_count }}</td>
+            <td>
+              {% if s.is_active %}<span class="badge confirmed">Aktif</span>
+              {% else %}<span class="badge cancelled">Tersembunyi</span>{% endif %}
+            </td>
+            <td>
+              <div class="cell-actions">
+                <a href="{{ s.get_absolute_url }}" class="btn btn-ghost btn-sm" target="_blank">Lihat</a>
+                <a href="{% url 'dash_stadium_edit' s.slug %}" class="btn btn-ghost btn-sm">Ubah</a>
+                <a href="{% url 'dash_stadium_delete' s.slug %}" class="btn btn-danger btn-sm">Hapus</a>
+              </div>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="8">
+            <div class="empty">
+              <div class="big">Belum ada venue</div>
+              <p>Tambahkan venue pertama Anda untuk mulai menerima booking.</p>
+              <a href="{% url 'dash_stadium_create' %}" class="btn btn-primary" style="margin-top:16px;">+ Venue baru</a>
+            </div>
+          </td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

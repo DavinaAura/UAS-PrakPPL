@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Dashboard — KICKOFF{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+<body>
+<div class="dash">
+  <!-- Sidebar -->
+  <aside class="side" id="side">
+    <a href="{% url 'home' %}" class="brand"><span class="dot"></span> KICKOFF</a>
+    <nav class="side-nav">
+      <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"><span class="ic">▦</span> Ringkasan</a>
+      <a href="{% url 'dash_stadiums' %}" class="{% if 'stadium' in request.resolver_match.url_name %}active{% endif %}"><span class="ic">⬡</span> Venue</a>
+      <a href="{% url 'dash_bookings' %}" class="{% if 'booking' in request.resolver_match.url_name %}active{% endif %}"><span class="ic">▣</span> Booking</a>
+    </nav>
+    <div class="side-foot">
+      <div class="who">◉ {{ user.username }}</div>
+      <a href="{% url 'logout' %}" class="btn btn-ghost btn-sm" style="width:100%;">Keluar</a>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="dash-main">
+    <div class="dash-mobile-bar">
+      <button id="sideToggle" aria-label="Buka sidebar">☰ Menu</button>
+      <span class="brand" style="font-size:1.1rem;">KICKOFF</span>
+    </div>
+
+    {% if messages %}
+      <div class="messages">
+        {% for message in messages %}
+          <div class="alert {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block dash_content %}{% endblock %}
+  </div>
+</div>
+
+<script>
+  const st = document.getElementById('sideToggle');
+  const side = document.getElementById('side');
+  if (st) st.addEventListener('click', () => side.classList.toggle('open'));
+</script>
+</body>
+</html>

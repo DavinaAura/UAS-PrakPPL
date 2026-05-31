@@ -1,0 +1,83 @@
+{% extends 'bookings/dashboard/base_dash.html' %}
+
+{% block dash_content %}
+<div class="dash-top">
+  <div>
+    <div class="sub">Ruang kendali</div>
+    <h1>Ringkasan</h1>
+  </div>
+  <div style="display:flex; gap:10px;">
+    <a href="{% url 'dash_stadium_create' %}" class="btn btn-ghost">+ Venue</a>
+    <a href="{% url 'dash_booking_create' %}" class="btn btn-primary">+ Booking</a>
+  </div>
+</div>
+
+<div class="kpis">
+  <div class="kpi accent reveal d1">
+    <div class="num">{{ total_bookings }}</div>
+    <div class="lbl">Total booking</div>
+  </div>
+  <div class="kpi reveal d2">
+    <div class="num">{{ pending }}</div>
+    <div class="lbl">Menunggu review</div>
+  </div>
+  <div class="kpi reveal d3">
+    <div class="num">{{ total_stadiums }}</div>
+    <div class="lbl">Venue</div>
+  </div>
+  <div class="kpi reveal d4">
+    <div class="num">{{ today_bookings|length }}</div>
+    <div class="lbl">Main hari ini</div>
+  </div>
+</div>
+
+<div class="panel reveal d3">
+  <div class="panel-head">
+    <h3>Jadwal hari ini</h3>
+    <a href="{% url 'dash_bookings' %}" class="btn btn-ghost btn-sm">Semua booking →</a>
+  </div>
+  <div class="table-wrap">
+    <table class="data">
+      <thead>
+        <tr><th>Venue</th><th>Pelanggan</th><th>Jam</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for b in today_bookings %}
+          <tr>
+            <td class="name">{{ b.stadium.name }}</td>
+            <td>{{ b.customer_name }}</td>
+            <td class="mono">{{ b.start_time|time:"H:i" }}–{{ b.end_time|time:"H:i" }}</td>
+            <td><span class="badge {{ b.status }}">{{ b.get_status_display }}</span></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4" style="text-align:center; color:var(--chalk-dim); padding:30px;">Tidak ada booking yang dijadwalkan hari ini.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="panel reveal d4">
+  <div class="panel-head"><h3>Aktivitas terbaru</h3></div>
+  <div class="table-wrap">
+    <table class="data">
+      <thead>
+        <tr><th>Venue</th><th>Pelanggan</th><th>Tanggal</th><th>Jam</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for b in recent %}
+          <tr>
+            <td class="name">{{ b.stadium.name }}</td>
+            <td>{{ b.customer_name }}</td>
+            <td class="mono">{{ b.date|date:"d M Y" }}</td>
+            <td class="mono">{{ b.start_time|time:"H:i" }}–{{ b.end_time|time:"H:i" }}</td>
+            <td><span class="badge {{ b.status }}">{{ b.get_status_display }}</span></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" style="text-align:center; color:var(--chalk-dim); padding:30px;">Belum ada booking.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

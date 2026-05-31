@@ -1,0 +1,89 @@
+{% extends 'bookings/dashboard/base_dash.html' %}
+
+{% block title %}{% if stadium %}Ubah{% else %}Tambah{% endif %} venue — Dashboard{% endblock %}
+
+{% block dash_content %}
+<div class="dash-top">
+  <div>
+    <div class="sub">{% if stadium %}Mengubah{% else %}Membuat{% endif %}</div>
+    <h1>{% if stadium %}{{ stadium.name }}{% else %}Venue baru{% endif %}</h1>
+  </div>
+  <a href="{% url 'dash_stadiums' %}" class="btn btn-ghost">← Kembali</a>
+</div>
+
+<div class="form-card reveal d1">
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert error" style="margin-bottom:18px;">{{ form.non_field_errors }}</div>{% endif %}
+
+    <div class="form-row">
+      <label for="{{ form.name.id_for_label }}">Nama venue</label>
+      {{ form.name }}{{ form.name.errors }}
+    </div>
+
+    <div class="form-grid">
+      <div class="form-row">
+        <label for="{{ form.city.id_for_label }}">Kota</label>
+        {{ form.city }}{{ form.city.errors }}
+      </div>
+      <div class="form-row">
+        <label for="{{ form.sport.id_for_label }}">Olahraga</label>
+        {{ form.sport }}{{ form.sport.errors }}
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label for="{{ form.address.id_for_label }}">Alamat</label>
+      {{ form.address }}{{ form.address.errors }}
+    </div>
+
+    <div class="form-grid">
+      <div class="form-row">
+        <label for="{{ form.surface.id_for_label }}">Permukaan</label>
+        {{ form.surface }}{{ form.surface.errors }}
+      </div>
+      <div class="form-row">
+        <label for="{{ form.capacity.id_for_label }}">Kapasitas</label>
+        {{ form.capacity }}{{ form.capacity.errors }}
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-row">
+        <label for="{{ form.price_per_hour.id_for_label }}">Tarif per jam (IDR)</label>
+        {{ form.price_per_hour }}{{ form.price_per_hour.errors }}
+      </div>
+      <div class="form-row">
+        <label for="{{ form.image.id_for_label }}">Gambar</label>
+        {{ form.image }}{{ form.image.errors }}
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-row">
+        <label for="{{ form.opens_at.id_for_label }}">Jam buka</label>
+        {{ form.opens_at }}{{ form.opens_at.errors }}
+      </div>
+      <div class="form-row">
+        <label for="{{ form.closes_at.id_for_label }}">Jam tutup</label>
+        {{ form.closes_at }}{{ form.closes_at.errors }}
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label for="{{ form.description.id_for_label }}">Deskripsi</label>
+      {{ form.description }}{{ form.description.errors }}
+    </div>
+
+    <div class="form-row" style="display:flex; align-items:center; gap:10px;">
+      {{ form.is_active }}
+      <label for="{{ form.is_active.id_for_label }}" style="margin:0;">Aktif (tampil ke publik)</label>
+    </div>
+
+    <div style="display:flex; gap:12px; margin-top:10px;">
+      <button type="submit" class="btn btn-primary">{% if stadium %}Simpan perubahan{% else %}Buat venue{% endif %} →</button>
+      <a href="{% url 'dash_stadiums' %}" class="btn btn-ghost">Batal</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

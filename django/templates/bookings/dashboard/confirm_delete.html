@@ -1,0 +1,29 @@
+{% extends 'bookings/dashboard/base_dash.html' %}
+
+{% block title %}Konfirmasi hapus — Dashboard{% endblock %}
+
+{% block dash_content %}
+<div class="dash-top">
+  <div>
+    <div class="sub">Zona berbahaya</div>
+    <h1>Hapus {% if kind == 'stadium' %}venue{% else %}booking{% endif %}</h1>
+  </div>
+  <a href="{% url cancel_url %}" class="btn btn-ghost">← Kembali</a>
+</div>
+
+<div class="form-card reveal d1" style="max-width:520px; border-color:var(--danger);">
+  <h3 class="display" style="font-size:1.6rem; color:var(--danger);">Anda yakin?</h3>
+  <p style="color:var(--chalk-dim); margin:14px 0 24px;">
+    Anda akan menghapus permanen
+    <strong style="color:var(--chalk);">{{ object }}</strong>.
+    Tindakan ini tidak bisa dibatalkan.
+  </p>
+  <form method="post">
+    {% csrf_token %}
+    <div style="display:flex; gap:12px;">
+      <button type="submit" class="btn btn-danger">Ya, hapus</button>
+      <a href="{% url cancel_url %}" class="btn btn-ghost">Batal</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

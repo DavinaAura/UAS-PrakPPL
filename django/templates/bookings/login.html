@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Login admin — KICKOFF{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="wrap" style="max-width:460px;">
+    <div class="form-card reveal d1">
+      <span class="eyebrow">Area terbatas</span>
+      <h1 class="display" style="font-size:2.6rem; margin:10px 0 4px;">Akses<br>admin</h1>
+      <p style="color:var(--chalk-dim); font-size:0.9rem; margin-bottom:24px;">Masuk untuk mengelola venue dan booking.</p>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="alert error" style="margin-bottom:16px;">Username atau password salah.</div>
+        {% endif %}
+        <div class="form-row">
+          <label for="{{ form.username.id_for_label }}">Username</label>
+          <input class="field" type="text" name="username" id="{{ form.username.id_for_label }}" autofocus required>
+        </div>
+        <div class="form-row">
+          <label for="{{ form.password.id_for_label }}">Password</label>
+          <input class="field" type="password" name="password" id="{{ form.password.id_for_label }}" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Masuk →</button>
+      </form>
+
+      <p style="color:var(--chalk-dim); font-size:0.8rem; margin-top:20px; text-align:center;">
+        Bukan admin? <a href="{% url 'home' %}" style="color:var(--lime);">Kembali ke situs</a>
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

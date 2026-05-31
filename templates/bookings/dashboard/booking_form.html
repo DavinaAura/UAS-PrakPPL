@@ -1,0 +1,95 @@
+{% extends 'bookings/dashboard/base_dash.html' %}
+{% load humanize %}
+
+{% block title %}{% if booking %}Ubah{% else %}Tambah{% endif %} booking — Dashboard{% endblock %}
+
+{% block dash_content %}
+<div class="dash-top">
+  <div>
+    <div class="sub">{% if booking %}Mengubah #{{ booking.pk|stringformat:"04d" }}{% else %}Membuat{% endif %}</div>
+    <h1>{% if booking %}Ubah booking{% else %}Booking baru{% endif %}</h1>
+  </div>
+  <a href="{% url 'dash_bookings' %}" class="btn btn-ghost">← Kembali</a>
+</div>
+
+<div class="form-card reveal d1">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert error" style="margin-bottom:18px;">{{ form.non_field_errors }}</div>{% endif %}
+
+    <div class="form-row">
+      <label for="{{ form.stadium.id_for_label }}">Venue</label>
+      {{ form.stadium }}{{ form.stadium.errors }}
+    </div>
+
+    <div class="form-grid">
+      <div class="form-row">
+        <label for="{{ form.customer_name.id_for_label }}">Nama pelanggan</label>
+        {{ form.customer_name }}{{ form.customer_name.errors }}
+      </div>
+      <div class="form-row">
+        <label for="{{ form.customer_email.id_for_label }}">Email</label>
+        {{ form.customer_email }}{{ form.customer_email.errors }}
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-row">
+        <label for="{{ form.customer_phone.id_for_label }}">Telepon</label>
+        {{ form.customer_phone }}
+      </div>
+      <div class="form-row">
+        <label for="{{ form.date.id_for_label }}">Tanggal</label>
+        {{ form.date }}{{ form.date.errors }}
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-row">
+        <label for="{{ form.start_time.id_for_label }}">Jam mulai</label>
+        {{ form.start_time }}{{ form.start_time.errors }}
+      </div>
+      <div class="form-row">
+        <label for="{{ form.end_time.id_for_label }}">Jam selesai</label>
+        {{ form.end_time }}{{ form.end_time.errors }}
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label for="id_status">Status</label>
+      <select name="status" id="id_status" class="field">
+        {% for val, label in status_choices %}
+          <option value="{{ val }}" {% if booking and booking.status == val %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label for="{{ form.notes.id_for_label }}">Catatan</label>
+      {{ form.notes }}
+    </div>
+
+    {% if booking %}
+      <div class="price-summary ready" style="margin-bottom:18px;">
+        <div class="ps-row">
+          <span class="ps-lbl">Tarif</span>
+          <span class="ps-val mono">Rp {{ booking.stadium.price_per_hour|intcomma }}/jam</span>
+        </div>
+        <div class="ps-row">
+          <span class="ps-lbl">Durasi</span>
+          <span class="ps-val mono">{{ booking.duration_hours|floatformat:"-1" }} jam</span>
+        </div>
+        <div class="ps-row ps-total">
+          <span class="ps-lbl">Total</span>
+          <span class="ps-val mono">Rp {{ booking.total_price|intcomma }}</span>
+        </div>
+      </div>
+    {% endif %}
+
+    <div style="display:flex; gap:12px; margin-top:10px;">
+      <button type="submit" class="btn btn-primary">{% if booking %}Simpan perubahan{% else %}Buat booking{% endif %} →</button>
+      <a href="{% url 'dash_bookings' %}" class="btn btn-ghost">Batal</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

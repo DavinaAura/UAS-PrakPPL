@@ -1,0 +1,63 @@
+{% extends 'bookings/dashboard/base_dash.html' %}
+{% load humanize %}
+
+{% block title %}Booking — Dashboard{% endblock %}
+
+{% block dash_content %}
+<div class="dash-top">
+  <div>
+    <div class="sub">Kelola</div>
+    <h1>Booking</h1>
+  </div>
+  <a href="{% url 'dash_booking_create' %}" class="btn btn-primary">+ Booking baru</a>
+</div>
+
+<div class="chips reveal d1" style="margin-bottom:24px;">
+  <a href="{% url 'dash_bookings' %}" class="chip {% if not active_status %}active{% endif %}">Semua</a>
+  {% for val, label in status_choices %}
+    <a href="?status={{ val }}" class="chip {% if active_status == val %}active{% endif %}">{{ label }}</a>
+  {% endfor %}
+</div>
+
+<div class="panel reveal d2">
+  <div class="table-wrap">
+    <table class="data">
+      <thead>
+        <tr><th>#</th><th>Venue</th><th>Pelanggan</th><th>Tanggal</th><th>Jam</th><th>Total</th><th></th>Status</th><th style="text-align:right;">Aksi</th></tr>
+      </thead>
+      <tbody>
+        {% for b in bookings %}
+          <tr>
+            <td class="mono">#{{ b.pk|stringformat:"04d" }}</td>
+            <td class="name">{{ b.stadium.name }}</td>
+            <td>{{ b.customer_name }}<br><span class="mono" style="font-size:0.74rem; color:var(--chalk-dim);">{{ b.customer_email }}</span></td>
+            <td class="mono">{{ b.date|date:"d M Y" }}</td>
+            <td class="mono">{{ b.start_time|time:"H:i" }}–{{ b.end_time|time:"H:i" }}</td>
+            <td class="mono">Rp {{ b.total_price|intcomma }}</td>
+            <td><span class="badge {{ b.status }}">{{ b.get_status_display }}</span></td>
+            <td>
+              <div class="cell-actions">
+                {% if b.status != 'confirmed' %}
+                  <a href="{% url 'dash_booking_status' b.pk 'confirmed' %}" class="btn btn-ghost btn-sm" style="color:var(--confirm); border-color:var(--confirm);" title="Konfirmasi">✓</a>
+                {% endif %}
+                {% if b.status != 'cancelled' %}
+                  <a href="{% url 'dash_booking_status' b.pk 'cancelled' %}" class="btn btn-ghost btn-sm" style="color:var(--amber); border-color:var(--amber);" title="Batalkan">✕</a>
+                {% endif %}
+                <a href="{% url 'dash_booking_edit' b.pk %}" class="btn btn-ghost btn-sm">Ubah</a>
+                <a href="{% url 'dash_booking_delete' b.pk %}" class="btn btn-danger btn-sm">Hapus</a>
+              </div>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="8">
+            <div class="empty">
+              <div class="big">Belum ada booking</div>
+              <p>Booking yang dibuat pengunjung akan muncul di sini.</p>
+            </div>
+          </td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

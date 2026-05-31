@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Cara kerja — KICKOFF{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding-bottom:40px;">
+  <div class="wrap">
+    <span class="eyebrow reveal d1">Panduan main</span>
+    <h1 class="reveal d2" style="margin:16px 0;">
+      Cara <span class="glow">KICKOFF</span><br><span class="stroke">bekerja.</span>
+    </h1>
+    <p class="lead reveal d3">Memesan lapangan harusnya secepat serangan balik. Berikut penjelasan lengkapnya.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px;">
+  <div class="wrap">
+    <div class="card-grid">
+      <div class="scoreboard reveal d1">
+        <span class="eyebrow">Untuk pemain</span>
+        <h3 class="display" style="font-size:1.8rem; margin:12px 0;">Cari &amp; pesan</h3>
+        <p style="color:var(--chalk-dim); line-height:1.7;">
+          Telusuri semua venue aktif, filter berdasarkan olahraga atau kota, lalu ajukan
+          permintaan booking dengan jadwal pilihan Anda. Tanpa akun — semua orang bisa memesan.
+        </p>
+      </div>
+      <div class="scoreboard reveal d2">
+        <span class="eyebrow">Jadwal pintar</span>
+        <h3 class="display" style="font-size:1.8rem; margin:12px 0;">Bebas bentrok</h3>
+        <p style="color:var(--chalk-dim); line-height:1.7;">
+          Kami otomatis mengecek jam yang Anda pilih terhadap booking yang sudah ada dan
+          jam buka venue, jadi Anda tidak akan pernah memesan jadwal ganda.
+        </p>
+      </div>
+      <div class="scoreboard reveal d3">
+        <span class="eyebrow">Untuk pengelola</span>
+        <h3 class="display" style="font-size:1.8rem; margin:12px 0;">Kelola semua</h3>
+        <p style="color:var(--chalk-dim); line-height:1.7;">
+          Admin venue masuk ke dashboard khusus untuk menambah venue, meninjau permintaan
+          masuk, serta mengonfirmasi atau membatalkan booking dengan sekali klik.
+        </p>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:70px;">
+      <div>
+        <span class="eyebrow">Pertanyaan umum</span>
+        <h2>Jawaban<br>cepat</h2>
+      </div>
+    </div>
+    <div style="display:grid; gap:14px; max-width:760px;">
+      <details class="scoreboard" style="cursor:pointer;">
+        <summary class="display" style="font-size:1.3rem;">Apakah perlu akun untuk memesan?</summary>
+        <p style="color:var(--chalk-dim); margin-top:12px;">Tidak. Booking publik terbuka untuk semua orang — cukup isi nama, email, dan jadwal.</p>
+      </details>
+      <details class="scoreboard" style="cursor:pointer;">
+        <summary class="display" style="font-size:1.3rem;">Kapan booking saya dikonfirmasi?</summary>
+        <p style="color:var(--chalk-dim); margin-top:12px;">Permintaan dimulai dengan status <em>menunggu</em>. Admin venue akan meninjau dan mengonfirmasinya segera.</p>
+      </details>
+      <details class="scoreboard" style="cursor:pointer;">
+        <summary class="display" style="font-size:1.3rem;">Bagaimana cara membatalkan?</summary>
+        <p style="color:var(--chalk-dim); margin-top:12px;">Hubungi kami dengan nomor referensi booking Anda dan tim venue akan memproses pembatalannya.</p>
+      </details>
+    </div>
+
+    <div style="text-align:center; margin-top:50px;">
+      <a href="{% url 'stadium_list' %}" class="btn btn-primary">Cari venue →</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
