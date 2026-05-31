@@ -146,7 +146,7 @@ media/                  Gambar venue yang diunggah (dibuat saat runtime)
 | `/dashboard/`                         | Admin   | Ringkasan                       |
 | `/dashboard/stadiums/`                | Admin   | Daftar venue + CRUD             |
 | `/dashboard/bookings/`                | Admin   | Daftar pemesanan + CRUD         |
-| `/admin/`                             | Admin   | Django Admin                    |
+| `/login/`                             | Admin   | Django Admin                    |
 
 ---
 
@@ -164,4 +164,4 @@ Proyek ini dikirimkan dengan pengaturan yang ramah pengembangan. Sebelum diterap
 
 ## Lisensi
 
-MIT
+Kickoff
