@@ -1,6 +1,9 @@
 from django.urls import path
 from . import views
 
+from rest_framework.routers import DefaultRouter
+from .api_views import BookingViewSet
+
 urlpatterns = [
     # Public
     path('', views.home, name='home'),
@@ -26,3 +29,8 @@ urlpatterns = [
     path('dashboard/bookings/<int:pk>/status/<str:status>/', views.dash_booking_status, name='dash_booking_status'),
     path('dashboard/bookings/<int:pk>/delete/', views.dash_booking_delete, name='dash_booking_delete'),
 ]
+
+router = DefaultRouter()
+router.register(r'api/bookings', BookingViewSet)
+
+urlpatterns += router.urls
